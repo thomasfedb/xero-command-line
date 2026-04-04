@@ -1,25 +1,31 @@
+> [!CAUTION]
+> This is an unofficial fork of [`@xeroapi/xero-command-line`](https://github.com/XeroAPI/xero-command-line).
+>
+> **Changes from the official package:**
+> - **`xero accounts update`** — update an account's name, code, description, status, tax type, or payment settings (via flags or `--file`)
+
 # xero-command-line
 
 A command-line tool for the Xero API using PKCE OAuth. Authenticates via browser-based login — no client secret required. Supports multiple Xero organisations via named profiles.
 
-> **Alpha** (v0.0.1) — APIs may change.
+> **Alpha** (v0.0.2) — APIs may change.
 
 ## Install
 
 ```bash
-npm install -g @xeroapi/xero-command-line
+npm install -g @thomasfedb/xero-command-line
 ```
 
 Or try it without installing:
 
 ```bash
-npx @xeroapi/xero-command-line <command>
+npx @thomasfedb/xero-command-line <command>
 ```
 
 ### From source
 
 ```bash
-git clone https://github.com/XeroAPI/xero-command-line.git
+git clone https://github.com/thomasfedb/xero-command-line.git
 cd xero-command-line
 npm install
 npm run build
@@ -132,8 +138,14 @@ xero contact-groups list --group-id 00000000-0000-0000-0000-000000000001
 ### Accounts
 
 ```bash
+# List accounts
 xero accounts list
 xero accounts list --json
+
+# Update an account
+xero accounts update --account-id 00000000-0000-0000-0000-000000000001 --name "New Name" --code 210
+xero accounts update --account-id 00000000-0000-0000-0000-000000000001 --status ARCHIVED
+xero accounts update --file account-update.json
 ```
 
 ### Invoices
